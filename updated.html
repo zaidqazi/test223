@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Mehwish</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fbe7ef;
+            font-family: "Poppins", sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 50px;
+            border-radius: 25px;
+            width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 0, 90, 0.25);
+            animation: bounce 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        h1 {
+            font-family: "Dancing Script", cursive;
+            font-size: 36px;
+            color: #e91e63;
+            margin-bottom: 15px;
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { text-shadow: 0 0 5px #ff7eb3; }
+            50% { text-shadow: 0 0 15px #ff2d75; }
+            100% { text-shadow: 0 0 5px #ff7eb3; }
+        }
+
+        p {
+            color: #444;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-top: 15px;
+            animation: beat 1s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        /* Petals Falling */
+        .petal {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            opacity: 0.9;
+            animation: fall linear infinite;
+            pointer-events: none;
+            filter: drop-shadow(0 0 6px rgba(255,0,80,0.4));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) rotate(60deg);
+            }
+            100% {
+                transform: translateY(100vh) translateX(20px) rotate(140deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hidden secret message */
+        .secret-box {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #ffe3ef;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typing Effect */
+        .typewriter {
+            width: 100%;
+            margin-top: 15px;
+            font-size: 15px;
+            color: #555;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #e91e63;
+            animation: typing 4s steps(40), blink .8s infinite step-end alternate;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Birthday Mehwish 💞</h1>
+
+        <div class="typewriter">I wanted your day to feel a little magical…</div>
+
+        <p>You deserve sweetness, comfort, and a heart that always smiles for you.</p>
+
+        <div class="heart" onclick="heartBurst()">❤️</div>
+
+        <div id="secret" class="secret-box">And the sweetest part of today… is thinking of you. 💗</div>
+    </div>
+
+    <script>
+        /* Falling petals */
+        const petals = ["🌹", "💗", "💞", "💖", "❣️", "✨"];    
+        function createPetal() {
+            const petal = document.createElement("div");
+            petal.classList.add("petal");
+            petal.innerText = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.animationDuration = 5 + Math.random() * 6 + "s";
+            petal.style.fontSize = 20 + Math.random() * 15 + "px";
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 11000);
+        }
+        setInterval(createPetal, 350);
+
+        /* Secret message toggle */
+        let shown = false;
+        function toggleSecret() {
+            const box = document.getElementById('secret');
+            shown = !shown;
+            box.style.display = shown ? 'block' : 'none';
+        }
+
+        /* Heart explosion */
+        function heartBurst() {
+            for (let i = 0; i < 20; i++) {
+                const h = document.createElement("div");
+                h.innerText = "💖";
+                h.style.position = "fixed";
+                h.style.left = (window.innerWidth / 2) + "px";
+                h.style.top = (window.innerHeight / 2) + "px";
+                h.style.fontSize = (20 + Math.random() * 25) + "px";
+                h.style.transition = 'transform 1.2s ease, opacity 1.2s';
+                document.body.appendChild(h);
+
+                setTimeout(() => {
+                    h.style.transform = `translate(${(Math.random()*300)-150}px, ${(Math.random()*300)-150}px)`;
+                    h.style.opacity = 0;
+                }, 50);
+
+                setTimeout(() => h.remove(), 1500);
+            }
+            toggleSecret();
+        }
+    </script>
+</body>
+</html>
